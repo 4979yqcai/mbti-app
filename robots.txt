@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://4979yqcai.github.io/mbti-app/sitemap.xml
