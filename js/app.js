@@ -47,14 +47,14 @@ function isUnlocked(resultId) {
   return getUnlocked().indexOf(resultId) > -1;
 }
 
-function markUnlocked(resultId, tradeNo) {
+function markUnlocked(resultId, tradeNo, method) {
   const list = getUnlocked();
   if (list.indexOf(resultId) > -1) return;
   list.push(resultId);
   try {
     localStorage.setItem(UNLOCK_KEY, JSON.stringify(list));
     const rec = JSON.parse(localStorage.getItem('mbti_trade_v1') || '{}');
-    rec[resultId] = { tradeNo: tradeNo || '', at: Date.now() };
+    rec[resultId] = { tradeNo: tradeNo || '', method: method || 'alipay', at: Date.now() };
     localStorage.setItem('mbti_trade_v1', JSON.stringify(rec));
   } catch (e) { /* 隐私模式忽略 */ }
 }
@@ -491,6 +491,22 @@ function viewPay(resultId) {
 
   const p = PERSONALITIES[rec.type];
   const price = VERSIONS[rec.version].unlockPrice;
+  const methods = typeof PAY_METHODS !== 'undefined' ? PAY_METHODS : {
+    alipay: { key: 'alipay', name: '支付宝', qr: ALIPAY_QR_B64, hint: '打开<b>支付宝</b> → 扫一扫，对准上方二维码付款。', tradeDoc: '支付宝 → 我的 → 账单 → 点击该笔订单 → 页面中的「订单号 / 交易号」，整串复制粘贴到下方。' }
+  };
+  const methodKeys = Object.keys(methods);
+  // 记住上次选择的支付方式
+  let savedMethod = 'alipay';
+  try { savedMethod = localStorage.getItem('mbti_pay_method_v1') || 'alipay'; } catch (e) { }
+  let curMethod = methods[savedMethod] ? savedMethod : methodKeys[0];
+
+  const tabsHtml = methodKeys.length > 1 ? `
+    <div class="pay-tabs" id="payTabs" role="tablist" aria-label="选择支付方式">
+      ${methodKeys.map(k => `
+        <button type="button" class="pay-tab ${k === curMethod ? 'on' : ''}" data-method="${k}" role="tab" aria-selected="${k === curMethod}">
+          <span class="pay-tab-ic ${k}">${k === 'wechat' ? '微' : '支'}</span>${methods[k].name}支付
+        </button>`).join('')}
+    </div>` : '';
 
   shell(`
   <div class="test-shell">
@@ -508,13 +524,14 @@ function viewPay(resultId) {
               <div class="pay-step-n">1</div>
               <div class="pay-step-b">
                 <h4>扫码支付 ¥${price}</h4>
+                ${tabsHtml}
                 <div class="qr-card">
-                  <div class="qr-box"><img src="${ALIPAY_QR_B64}" alt="支付宝收款码 · 收款人 ${PAYEE_NAME}"></div>
+                  <div class="qr-box"><img id="payQrImg" src="${methods[curMethod].qr}" alt="${methods[curMethod].name}收款码 · 收款人 ${PAYEE_NAME}"></div>
                   <div class="qr-name">收款人 <b>${PAYEE_NAME}</b></div>
                   <div class="qr-amount"><span>应付</span><b>¥${price}</b></div>
                 </div>
-                <div class="pay-hint" style="margin-top:12px">
-                  打开<b>支付宝</b> → 扫一扫，对准上方二维码付款。<br>
+                <div class="pay-hint" id="payScanHint" style="margin-top:12px">
+                  ${methods[curMethod].hint}<br>
                   付款时可在备注里填写 <b>${rec.id}</b>，方便核对。<br>
                   支付完成后保存截图，下一步需要填写交易单号。
                 </div>
@@ -524,11 +541,11 @@ function viewPay(resultId) {
             <div class="pay-step">
               <div class="pay-step-n">2</div>
               <div class="pay-step-b">
-                <h4>填写支付宝交易单号</h4>
-                <p class="pay-hint" style="margin-bottom:11px">
-                  支付宝 → 我的 → 账单 → 点击该笔订单 → 页面中的「订单号 / 交易号」，整串复制粘贴到下方。
+                <h4 id="tradeTitle">填写${methods[curMethod].name}交易单号</h4>
+                <p class="pay-hint" id="tradeHint" style="margin-bottom:11px">
+                  ${methods[curMethod].tradeDoc}
                 </p>
-                <input class="trade-input" id="tradeNo" placeholder="例如 2026121422001144551234567890" autocomplete="off" inputmode="numeric">
+                <input class="trade-input" id="tradeNo" placeholder="粘贴你的交易单号（16–32 位数字或字母）" autocomplete="off" inputmode="numeric">
                 <div id="tradeMsg"></div>
                 <button class="btn btn-primary btn-block" id="btnUnlock" style="margin-top:16px">
                   验证并解锁完整报告
@@ -568,6 +585,36 @@ function viewPay(resultId) {
   const input = document.getElementById('tradeNo');
   const msg = document.getElementById('tradeMsg');
   const btn = document.getElementById('btnUnlock');
+  const qrImg = document.getElementById('payQrImg');
+  const scanHint = document.getElementById('payScanHint');
+  const tradeTitle = document.getElementById('tradeTitle');
+  const tradeHint = document.getElementById('tradeHint');
+  const tabs = document.getElementById('payTabs');
+
+  function applyMethod(key) {
+    const m = methods[key];
+    if (!m) return;
+    curMethod = key;
+    qrImg.src = m.qr;
+    qrImg.alt = m.name + '收款码 · 收款人 ' + PAYEE_NAME;
+    scanHint.innerHTML = m.hint + '<br>付款时可在备注里填写 <b>' + rec.id + '</b>，方便核对。<br>支付完成后保存截图，下一步需要填写交易单号。';
+    tradeTitle.textContent = '填写' + m.name + '交易单号';
+    tradeHint.innerHTML = m.tradeDoc;
+    if (tabs) tabs.querySelectorAll('.pay-tab').forEach(b => {
+      const on = b.dataset.method === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on);
+    });
+    // 切换支付方式后清空已填单号的提示（避免把支付宝单号拿去当微信单号）
+    input.value = '';
+    input.style.borderColor = '';
+    msg.innerHTML = '';
+    try { localStorage.setItem('mbti_pay_method_v1', key); } catch (e) { }
+  }
+
+  if (tabs) tabs.querySelectorAll('.pay-tab').forEach(b => {
+    b.addEventListener('click', () => { if (b.dataset.method !== curMethod) applyMethod(b.dataset.method); });
+  });
 
   function tryUnlock() {
     const r = validateTradeNo(input.value);
@@ -583,7 +630,7 @@ function viewPay(resultId) {
 
     // 本地校验：格式通过即放行（真实性由收款方核对账单）
     setTimeout(() => {
-      markUnlocked(resultId, r.no);
+      markUnlocked(resultId, r.no, curMethod);
       btn.textContent = '✓ 已解锁，正在打开报告';
       toast('解锁成功，报告已为你打开');
       setTimeout(() => { location.hash = '#/report/' + resultId; }, 600);
