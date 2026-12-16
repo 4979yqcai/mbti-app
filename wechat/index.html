@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>你是 16 种人格里的哪一种？3 分钟测出你的 MBTI 类型</title>
+<meta name="description" content="MBTI 人格测评：28 题 / 60 题 / 93 题三种版本，四维度精准计分，生成 12 章深度人格报告。点击开始 →">
+<meta property="og:title" content="你是 16 种人格里的哪一种？">
+<meta property="og:description" content="3 分钟测出你的 MBTI 类型，生成 12 章深度人格报告。">
+<!-- 微信分享卡片：标题 + 描述 + 封面图 url 指向部署后的封面图（部署后保持此文件名不变） -->
+<meta property="og:image" content="https://4979yqcai.github.io/mbti-app/wechat/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 微信 X5 内核禁止自定义字体/禁止自动下载：以下为兼容性声明 -->
+<meta name="referrer" content="no-referrer">
+<style>
+  :root{
+    --ink:#151a2e; --ink-2:#3d4661; --ink-3:#6b7490;
+    --line:#e8eaf2; --bg:#f6f7fb; --paper:#ffffff;
+    --brand:#4b46e0; --brand-2:#7a5cff; --accent:#ff7a59; --mint:#1fb59a; --gold:#f5b74e;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    font-size:16px; line-height:1.75; letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:430px;margin:0 auto;background:var(--paper)}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* ============ 顶部品牌条 ============ */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:8px;
+    height:48px;padding:0 16px;
+    background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    width:26px;height:26px;border-radius:8px;flex:0 0 26px;
+    background:linear-gradient(135deg,#4b46e0,#7a5cff 55%,#ff7a59);
+    color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;
+    letter-spacing:0;
+  }
+  .topbar b{font-size:15px;font-weight:700;letter-spacing:.02em}
+  .topbar .go{
+    margin-left:auto;font-size:12.5px;font-weight:600;color:var(--brand);
+    border:1px solid rgba(75,70,224,.28);border-radius:999px;padding:4px 11px;
+  }
+
+  /* ============ 封面 ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:34px 22px 26px;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(122,92,255,.42), transparent 60%),
+      radial-gradient(90% 70% at -10% 100%, rgba(255,122,89,.26), transparent 62%),
+      linear-gradient(160deg,#141833 0%,#1c2150 52%,#262266 100%);
+    color:#fff;
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;letter-spacing:.08em;color:rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;
+  }
+  .hero .kicker i{width:6px;height:6px;border-radius:50%;background:#5ee6c4;display:inline-block}
+  .hero h1{
+    margin:16px 0 0;font-size:30px;line-height:1.34;font-weight:800;letter-spacing:.01em;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,#ffd76e,#ff9a6b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.sub{margin:12px 0 0;font-size:15px;color:rgba(255,255,255,.78);line-height:1.8}
+  .hero .meta{
+    display:flex;gap:18px;margin-top:20px;padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+  .hero .meta div{flex:1}
+  .hero .meta b{display:block;font-size:20px;font-weight:800;letter-spacing:.01em}
+  .hero .meta span{font-size:12px;color:rgba(255,255,255,.6)}
+
+  /* 封面上的 16 型小徽章 */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .chips span{
+    font-size:11.5px;font-weight:700;letter-spacing:.03em;color:rgba(255,255,255,.86);
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+    border-radius:8px;padding:3px 8px;
+  }
+
+  /* ============ 通用版块 ============ */
+  section.blk{padding:28px 22px 6px}
+  .blk .tag{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;
+    color:var(--brand);margin-bottom:8px;
+  }
+  .blk h2{
+    margin:0 0 6px;font-size:21px;line-height:1.4;font-weight:800;letter-spacing:.01em;
+  }
+  .blk .lead{margin:0 0 16px;font-size:14.5px;color:var(--ink-3);line-height:1.85}
+  .blk p{margin:0 0 14px;font-size:15.5px;color:var(--ink-2);line-height:1.9}
+  .blk p b{color:var(--ink)}
+
+  /* ============ 四维度 ============ */
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+  .dim{
+    border:1px solid var(--line);border-radius:14px;padding:13px 13px 11px;background:#fcfcff;
+  }
+  .dim .k{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em}
+  .dim .v{font-size:16.5px;font-weight:800;margin-top:2px}
+  .dim .v i{font-style:normal;color:#b9bfd2;font-weight:600;margin:0 4px}
+  .dim .bar{height:5px;border-radius:99px;background:#eef0f7;margin-top:10px;overflow:hidden;display:flex}
+  .dim .bar b{height:100%;display:block}
+  .dim:nth-child(1) .bar b{background:#4b46e0}
+  .dim:nth-child(2) .bar b{background:#1fb59a}
+  .dim:nth-child(3) .bar b{background:#ff7a59}
+  .dim:nth-child(4) .bar b{background:#f5b74e}
+
+  /* ============ 16 型卡片 ============ */
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+  .type{
+    border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;
+  }
+  .type .code{font-size:15.5px;font-weight:800;letter-spacing:.04em}
+  .type .nm{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+  .type .ds{font-size:12px;color:var(--ink-3);line-height:1.6;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .type.nt{background:#f5f4ff} .type.nt .code{color:#5b4fe0}
+  .type.nf{background:#f0fbf8} .type.nf .code{color:#0f9b82}
+  .type.sj{background:#f2f7ff} .type.sj .code{color:#2f6ae0}
+  .type.sp{background:#fff6f0} .type.sp .code{color:#e2652f}
+
+  /* ============ 版本选择 ============ */
+  .vers{display:flex;gap:10px;margin:14px 0 4px}
+  .ver{
+    flex:1;border:1px solid var(--line);border-radius:14px;padding:13px 10px 11px;text-align:center;background:#fff;
+  }
+  .ver b{display:block;font-size:15.5px;font-weight:800}
+  .ver span{display:block;font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+  .ver.hot{border-color:rgba(75,70,224,.4);box-shadow:0 6px 18px -10px rgba(75,70,224,.45);position:relative}
+  .ver.hot::after{
+    content:"推荐";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    font-size:10.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:99px;padding:1px 9px;letter-spacing:.08em;
+  }
+
+  /* ============ 报告里有什么 ============ */
+  .list{margin:10px 0 6px;padding:0;list-style:none}
+  .list li{
+    position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);
+    font-size:15px;color:var(--ink-2);
+  }
+  .list li:last-child{border-bottom:0}
+  .list li::before{
+    content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:3px;
+    background:linear-gradient(135deg,#4b46e0,#ff7a59);
+  }
+  .list li b{color:var(--ink);font-weight:700}
+
+  /* ============ 大按钮 ============ */
+  .cta{
+    display:block;text-align:center;margin:20px 22px 0;
+    background:linear-gradient(135deg,#4b46e0 0%,#6a4dff 55%,#8a5cff 100%);
+    color:#fff;border-radius:16px;padding:16px 14px;
+    box-shadow:0 14px 30px -14px rgba(75,70,224,.7);
+  }
+  .cta b{display:block;font-size:18px;font-weight:800;letter-spacing:.02em}
+  .cta span{display:block;font-size:12.5px;color:rgba(255,255,255,.78);margin-top:3px}
+  .cta:active{transform:scale(.985)}
+  .cta-note{margin:10px 22px 0;text-align:center;font-size:12px;color:var(--ink-3)}
+
+  /* ============ 步骤 ============ */
+  .steps{display:flex;flex-direction:column;gap:10px;margin:14px 0 8px}
+  .step{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fcfcff;
+  }
+  .step .n{
+    flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:#eef0ff;color:var(--brand);
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;
+  }
+  .step b{display:block;font-size:15px;font-weight:700}
+  .step span{display:block;font-size:13px;color:var(--ink-3);line-height:1.7;margin-top:2px}
+
+  /* ============ 底部 ============ */
+  .foot{
+    margin-top:30px;padding:20px 22px 30px;background:#fafbfe;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-3);line-height:1.8;text-align:center;
+  }
+  .foot b{color:var(--ink-2)}
+  .foot .mini-cta{display:inline-block;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 顶部条 -->
+  <div class="topbar">
+    <div class="logo">M</div>
+    <b>MBTI 人格测评</b>
+    <a class="go" href="https://4979yqcai.github.io/mbti-app/" target="_blank" rel="noopener">开始测评 →</a>
+  </div>
+
+  <!-- 封面 -->
+  <header class="hero">
+    <span class="kicker"><i></i>MBTI · 人格类型测评</span>
+    <h1>你是 16 种人格里的<br><em>哪一种？</em></h1>
+    <p class="sub">3 分钟，做个不一样的自己。<br>不用注册、不用登录，答完立刻出结果。</p>
+    <div class="meta">
+      <div><b>28 题</b><span>最快 5 分钟</span></div>
+      <div><b>12 章</b><span>深度人格报告</span></div>
+      <div><b>16 型</b><span>四维度精准计分</span></div>
+    </div>
+    <div class="chips" aria-hidden="true">
+      <span>INTJ</span><span>INTP</span><span>ENTJ</span><span>ENTP</span>
+      <span>INFJ</span><span>INFP</span><span>ENFJ</span><span>ENFP</span>
+      <span>ISTJ</span><span>ISFJ</span><span>ESTJ</span><span>ESFJ</span>
+      <span>ISTP</span><span>ISFP</span><span>ESTP</span><span>ESFP</span>
+    </div>
+  </header>
+
+  <!-- 引言 -->
+  <section class="blk">
+    <span class="tag">WHY · 为什么值得一测</span>
+    <h2>你有没有过这种瞬间？</h2>
+    <p>和同事聚餐回家，突然觉得累到不想说话；明明做了周全的计划，却总被说「太较真」；别人一句无心的话，你能琢磨一整个下午……</p>
+    <p>这些不是「性格怪」，而是你<strong>与生俱来的偏好</strong>。MBTI 用四个维度，把你的「默认设置」拆开讲清楚——懂了它，你会更理解自己为什么是现在这个样子。</p>
+    <div class="dims">
+      <div class="dim"><div class="k">能量来源 · E / I</div><div class="v">外向<i>/</i>内向</div><div class="bar"><b style="width:52%"></b></div></div>
+      <div class="dim"><div class="k">信息获取 · S / N</div><div class="v">实感<i>/</i>直觉</div><div class="bar"><b style="width:58%"></b></div></div>
+      <div class="dim"><div class="k">决策方式 · T / F</div><div class="v">思考<i>/</i>情感</div><div class="bar"><b style="width:46%"></b></div></div>
+      <div class="dim"><div class="k">生活态度 · J / P</div><div class="v">判断<i>/</i>感知</div><div class="bar"><b style="width:63%"></b></div></div>
+    </div>
+  </section>
+
+  <!-- 16 型 -->
+  <section class="blk">
+    <span class="tag">THE 16 TYPES · 十六型人格</span>
+    <h2>先看看，哪一张像你？</h2>
+    <p class="lead">每个类型都不是「好」或「坏」，只是不同的天赋组合。先给直觉投一票，再测测准不准。</p>
+    <div class="types">
+      <div class="type nt"><div class="code">INTJ</div><div class="nm">建筑师 · 约占 2.1%</div><div class="ds">独立的系统构建者，习惯用长期视角改写规则。</div></div>
+      <div class="type nt"><div class="code">INTP</div><div class="nm">逻辑学家 · 约占 3.3%</div><div class="ds">对世界充满好奇的思想者，永远在追问「为什么」。</div></div>
+      <div class="type nt"><div class="code">ENTJ</div><div class="nm">指挥官 · 约占 1.8%</div><div class="ds">天生的组织者，看到目标就想把路径打通。</div></div>
+      <div class="type nt"><div class="code">ENTP</div><div class="nm">辩论家 · 约占 3.2%</div><div class="ds">点子生成器，最喜欢在思想上拆掉一面墙。</div></div>
+      <div class="type nf"><div class="code">INFJ</div><div class="nm">提倡者 · 约占 1.5%</div><div class="ds">安静而坚定的理想主义者，能看见人身上尚未成形的可能。</div></div>
+      <div class="type nf"><div class="code">INFP</div><div class="nm">调停者 · 约占 4.4%</div><div class="ds">内心住着一整个宇宙的温柔理想主义者。</div></div>
+      <div class="type nf"><div class="code">ENFJ</div><div class="nm">主人公 · 约占 2.5%</div><div class="ds">天生的引路人，能让身边的人相信自己做得到。</div></div>
+      <div class="type nf"><div class="code">ENFP</div><div class="nm">竞选者 · 约占 8.1%</div><div class="ds">永远在寻找意义与新鲜感的自由灵魂。</div></div>
+      <div class="type sj"><div class="code">ISTJ</div><div class="nm">物流师 · 约占 11.6%</div><div class="ds">把承诺当作契约的可靠者，让世界按时运转。</div></div>
+      <div class="type sj"><div class="code">ISFJ</div><div class="nm">守卫者 · 约占 13.8%</div><div class="ds">默默付出、记得所有人的需要的温柔守护者。</div></div>
+      <div class="type sj"><div class="code">ESTJ</div><div class="nm">总经理 · 约占 8.7%</div><div class="ds">把秩序带进混乱，让事情真正被完成的人。</div></div>
+      <div class="type sj"><div class="code">ESFJ</div><div class="nm">执政官 · 约占 12.3%</div><div class="ds">把人心聚在一起，让每个人都感到被重视。</div></div>
+      <div class="type sp"><div class="code">ISTP</div><div class="nm">鉴赏家 · 约占 5.4%</div><div class="ds">话不多，但总能在关键时刻解决问题的人。</div></div>
+      <div class="type sp"><div class="code">ISFP</div><div class="nm">探险家 · 约占 8.8%</div><div class="ds">用感受生活的艺术家，温柔而自由。</div></div>
+      <div class="type sp"><div class="code">ESTP</div><div class="nm">企业家 · 约占 4.3%</div><div class="ds">行动先于思考，在真实世界里如鱼得水。</div></div>
+      <div class="type sp"><div class="code">ESFP</div><div class="nm">表演者 · 约占 8.5%</div><div class="ds">走到哪里就把气氛点亮的人，活在当下。</div></div>
+    </div>
+    <p style="font-size:13px;color:#6b7490;line-height:1.7;margin-top:12px">四色分别对应四大气质：<b>紫</b> 分析家 · <b>绿</b> 外交家 · <b>蓝</b> 守护者 · <b>橙</b> 探险家</p>
+  </section>
+
+  <!-- 版本 -->
+  <section class="blk">
+    <span class="tag">VERSIONS · 三种难度</span>
+    <h2>选一个适合你的版本</h2>
+    <div class="vers">
+      <div class="ver"><b>简单版</b><span>28 题<br>约 5 分钟</span></div>
+      <div class="ver hot"><b>标准版</b><span>60 题<br>约 15 分钟</span></div>
+      <div class="ver"><b>晋级版</b><span>93 题<br>约 25 分钟</span></div>
+    </div>
+    <p style="margin-top:14px">第一次测，选<strong>标准版</strong>最稳；赶时间就选简单版；想看清细节，直接上晋级版。三个版本的结果都会按四维度计分，给出对应的 MBTI 类型。</p>
+  </section>
+
+  <!-- 报告内容 -->
+  <section class="blk">
+    <span class="tag">THE REPORT · 你会得到什么</span>
+    <h2>一份 12 章的深度人格报告</h2>
+    <ul class="list">
+      <li><b>四维度倾向分数</b>：E/I、S/N、T/F、J/P 你各偏多少</li>
+      <li><b>性格画像与气质类型</b>：分析家、外交家、守护者、探险家</li>
+      <li><b>认知功能详解</b>：你看世界的方式从哪来</li>
+      <li><b>优势与盲区</b>：你最擅长什么、最容易在哪儿吃亏</li>
+      <li><b>职场、成长、恋爱</b>：三条线的实用建议</li>
+      <li><b>压力下的你</b>：压力来临时你会变成什么样</li>
+      <li><b>发展路径与职业方向</b>：适合你的环境与角色</li>
+      <li><b>恋爱分析与匹配</b>：和谁一起更舒服</li>
+      <li><b>同类型名人</b>：看看还有谁和你一样</li>
+    </ul>
+  </section>
+
+  <!-- 主按钮 -->
+  <a class="cta" href="https://4979yqcai.github.io/mbti-app/#/test/standard" target="_blank" rel="noopener">
+    <b>开始免费测评 →</b>
+    <span>28 题 · 约 5 分钟 · 不用注册</span>
+  </a>
+  <div class="cta-note">点开后如果页面空白，多等 1–2 秒即可</div>
+
+  <!-- 步骤 -->
+  <section class="blk">
+    <span class="tag">HOW TO · 三步开启</span>
+    <h2>只需要三步</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>点上面的按钮</b><span>进入测评页（浏览器打开，无需下载 App）</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>按第一感觉作答</b><span>没有标准答案，越诚实越准</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>查看你的类型报告</b><span>结果页可以转发给朋友，一起对答案</span></div></div>
+    </div>
+  </section>
+
+  <!-- 底部再次 CTA -->
+  <a class="cta" style="margin-top:26px" href="https://4979yqcai.github.io/mbti-app/" target="_blank" rel="noopener">
+    <b>开测 →</b>
+    <span>mbti 人格测评 · 16 型人格</span>
+  </a>
+
+  <footer class="foot">
+    <a class="mini-cta" href="https://4979yqcai.github.io/mbti-app/" target="_blank" rel="noopener">也可以直接复制网址在浏览器打开：4979yqcai.github.io/mbti-app</a>
+    <div><b>MBTI 人格测评</b> · 基于荣格心理类型理论</div>
+    <div>本测评仅供自我探索与娱乐参考，不构成任何心理诊断或医疗建议。</div>
+  </footer>
+
+</div>
+
+<!-- 微信内放大会被拦截的纯文本链接：长按可复制网址 -->
+<!-- HTML 注意：微信内置浏览器不允许 <meta http-equiv="refresh"> 跳转，所以本页不自动跳转，全部靠按钮点击 -->
+</body>
+</html>
