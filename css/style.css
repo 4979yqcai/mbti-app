@@ -335,6 +335,27 @@ input { font-family: inherit; }
 }
 .pay-step-b { flex: 1; min-width: 0; }
 .pay-step-b h4 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+
+/* 支付方式切换（支付宝 / 微信） */
+.pay-tabs {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  margin-bottom: 14px;
+}
+.pay-tab {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: #fff; color: var(--text-2); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: .16s; font-family: inherit;
+}
+.pay-tab:hover { border-color: #c6d0e2; }
+.pay-tab.on { border-color: var(--ink); background: rgba(20,33,61,.045); color: var(--ink); box-shadow: 0 0 0 3px rgba(20,33,61,.06); }
+.pay-tab-ic {
+  width: 21px; height: 21px; border-radius: 6px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 900; color: #fff; letter-spacing: 0; flex-shrink: 0;
+}
+.pay-tab-ic.alipay { background: #1677ff; }
+.pay-tab-ic.wechat { background: #07c160; }
+.pay-tab:not(.on) .pay-tab-ic { opacity: .55; }
 .qr-card {
   display: inline-flex; flex-direction: column; align-items: center;
   padding: 16px 16px 14px; border-radius: 18px; background: #fff;
